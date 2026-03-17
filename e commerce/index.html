@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brew Haven – Brewed Slow, Served Warm</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ======= NAVBAR ======= -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo" onclick="showPage('home')">
+      <span class="logo-icon">☕</span> Brew Haven
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('menu')">Menu</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      <li>
+        <a href="#" onclick="showPage('cart')" class="cart-link">
+          Cart <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ======= HOME PAGE ======= -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Since 2022 · Freshly Brewed Daily</p>
+      <h1>Freshly Brewed<br><em>Happiness</em></h1>
+      <p class="hero-sub">Experience the perfect blend of taste and comfort</p>
+      <button class="btn-primary" onclick="showPage('menu')">Order Now</button>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80" alt="Freshly brewed coffee" />
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <div class="section-header">
+      <p class="section-tag">Our Favourites</p>
+      <h2>Made to Delight</h2>
+    </div>
+    <div class="featured-grid" id="featuredGrid"></div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-outline" onclick="showPage('menu')">View Full Menu</button>
+    </div>
+  </section>
+
+  <!-- About Snippet -->
+  <section class="about-snippet">
+    <div class="about-snippet-img">
+      <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=600&q=80" alt="Café interior" />
+    </div>
+    <div class="about-snippet-text">
+      <p class="section-tag">Our Story</p>
+      <h2>A Corner That Feels Like Home</h2>
+      <p>Brew Haven was born from a simple love of great coffee and slower mornings. Every cup we serve is crafted with care — from sourcing single-origin beans to pulling the perfect espresso shot. We believe good coffee deserves good company.</p>
+      <button class="btn-outline" onclick="showPage('about')">Learn More</button>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="section-header">
+      <p class="section-tag">Kind Words</p>
+      <h2>What Our Guests Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Honestly the best cappuccino in the city. The café has such a warm atmosphere — I end up staying for hours without realising it."</p>
+        <div class="testimonial-author">
+          <span class="author-avatar">P</span>
+          <div>
+            <strong>Priya R.</strong>
+            <small>Regular Customer</small>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"The chocolate croissant is something else. Flaky, warm, perfectly paired with their cold brew. Brew Haven is my Sunday ritual now."</p>
+        <div class="testimonial-author">
+          <span class="author-avatar">A</span>
+          <div>
+            <strong>Arjun M.</strong>
+            <small>Food Blogger</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo">☕ Brew Haven</span>
+        <p>Brewed Slow, Served Warm</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('menu')">Menu</a></li>
+          <li><a href="#" onclick="showPage('about')">About</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Find Us</h4>
+        <p>12, Lattè Lane, Nungambakkam<br>Chennai, Tamil Nadu 600034</p>
+        <p>+91 98400 12345</p>
+        <p>hello@brewhaven.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Brew Haven. Crafted with care.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ======= MENU PAGE ======= -->
+<div id="page-menu" class="page">
+  <div class="page-hero-small">
+    <p class="section-tag">What We Brew</p>
+    <h1>Our Menu</h1>
+  </div>
+
+  <div class="menu-container">
+    <div class="category-tabs">
+      <button class="tab active" onclick="filterMenu('all', this)">All</button>
+      <button class="tab" onclick="filterMenu('coffee', this)">Coffee</button>
+      <button class="tab" onclick="filterMenu('snacks', this)">Snacks</button>
+      <button class="tab" onclick="filterMenu('desserts', this)">Desserts</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo">☕ Brew Haven</span>
+        <p>Brewed Slow, Served Warm</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Find Us</h4>
+        <p>12, Lattè Lane, Nungambakkam, Chennai</p>
+        <p>+91 98400 12345</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Brew Haven.</p></div>
+  </footer>
+</div>
+
+<!-- ======= PRODUCT DETAIL PAGE ======= -->
+<div id="page-product" class="page">
+  <div class="product-detail-container">
+    <button class="back-btn" onclick="showPage('menu')">← Back to Menu</button>
+    <div class="product-detail-inner" id="productDetailContent"></div>
+  </div>
+</div>
+
+<!-- ======= CART PAGE ======= -->
+<div id="page-cart" class="page">
+  <div class="page-hero-small">
+    <p class="section-tag">Your Order</p>
+    <h1>Cart</h1>
+  </div>
+  <div class="cart-container">
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary" id="cartSummary"></div>
+  </div>
+</div>
+
+<!-- ======= ABOUT PAGE ======= -->
+<div id="page-about" class="page">
+  <div class="page-hero-small">
+    <p class="section-tag">Our Story</p>
+    <h1>About Brew Haven</h1>
+  </div>
+  <div class="about-container">
+    <div class="about-text-block">
+      <h2>Where Every Cup Has a Story</h2>
+      <p>Brew Haven started in 2022 when two old friends decided that Chennai needed a café that felt less like a coffee chain and more like a living room. We set up a modest space in Nungambakkam — exposed brick walls, mismatched wooden chairs, a hand-painted menu board — and opened our doors on a rainy Tuesday morning.</p>
+      <p>We obsess over the little things: single-origin beans sourced from Coorg and Chikmagalur, oat milk steamed to exactly the right temperature, and croissants baked fresh every morning before six. We don't rush. That's kind of the whole point.</p>
+      <p>Today, Brew Haven is home to students writing dissertations, freelancers on deadline, couples on first dates, and retirees on their third cup. We're proud of every one of them.</p>
+    </div>
+    <div class="about-images">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="Café interior" class="about-img-main"/>
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80" alt="Coffee being made" class="about-img-secondary"/>
+    </div>
+    <div class="about-values">
+      <div class="value-card">
+        <span>🌱</span>
+        <h4>Ethically Sourced</h4>
+        <p>Direct trade with small farms across South India.</p>
+      </div>
+      <div class="value-card">
+        <span>☕</span>
+        <h4>Brewed Fresh</h4>
+        <p>Every cup is made to order. Never sitting, never stale.</p>
+      </div>
+      <div class="value-card">
+        <span>🤍</span>
+        <h4>Made with Care</h4>
+        <p>Our team treats every order like it's for a friend.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo">☕ Brew Haven</span>
+        <p>Brewed Slow, Served Warm</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Find Us</h4>
+        <p>12, Lattè Lane, Nungambakkam, Chennai</p>
+        <p>+91 98400 12345</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Brew Haven.</p></div>
+  </footer>
+</div>
+
+<!-- ======= CONTACT PAGE ======= -->
+<div id="page-contact" class="page">
+  <div class="page-hero-small">
+    <p class="section-tag">Get in Touch</p>
+    <h1>Contact Us</h1>
+  </div>
+  <div class="contact-container">
+    <div class="contact-form-block">
+      <h2>Send us a message</h2>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="contactName" placeholder="e.g. Priya Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="contactEmail" placeholder="priya@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="contactMessage" rows="5" placeholder="Tell us what's on your mind..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="submitContact()">Send Message</button>
+        <p class="form-success" id="formSuccess">Thanks! We'll get back to you soon. ☕</p>
+      </div>
+    </div>
+    <div class="contact-info-block">
+      <h2>Visit Us</h2>
+      <div class="contact-detail">
+        <span>📍</span>
+        <div>
+          <strong>Address</strong>
+          <p>12, Lattè Lane, Nungambakkam<br>Chennai, Tamil Nadu 600034</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span>📞</span>
+        <div>
+          <strong>Phone</strong>
+          <p>+91 98400 12345</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span>✉️</span>
+        <div>
+          <strong>Email</strong>
+          <p>hello@brewhaven.in</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span>🕐</span>
+        <div>
+          <strong>Hours</strong>
+          <p>Mon–Fri: 7:30 AM – 9:00 PM<br>Sat–Sun: 8:00 AM – 10:00 PM</p>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5855!2d80.2415!3d13.0604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDAzJzM3LjQiTiA4MMKwMTQnMjkuNCJF!5e0!3m2!1sen!2sin!4v1234567890"
+          width="100%" height="220" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo">☕ Brew Haven</span>
+        <p>Brewed Slow, Served Warm</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Find Us</h4>
+        <p>12, Lattè Lane, Nungambakkam, Chennai</p>
+        <p>+91 98400 12345</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Brew Haven.</p></div>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Added to cart ☕</div>
+
+<script src="script.js"></script>
+</body>
+</html>
